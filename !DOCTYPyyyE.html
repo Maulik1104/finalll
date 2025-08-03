@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday BHAVI!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #ffe6f7, #ffcce0);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Lobster', cursive;
+      font-size: 64px;
+      color: #ff4da6;
+      text-shadow: 2px 2px #ffccf2;
+      margin-top: 80px;
+    }
+
+    .card {
+      background-color: #fff0f5;
+      border-radius: 25px;
+      padding: 30px;
+      margin: 30px auto;
+      width: 80%;
+      max-width: 700px;
+      box-shadow: 0 6px 20px rgba(255, 105, 180, 0.3);
+    }
+
+    .card p {
+      color: #ff1493;
+      font-size: 22px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .cake {
+      font-size: 100px;
+      margin: 20px 0;
+    }
+
+    .footer {
+      font-size: 18px;
+      color: #cc007a;
+      margin-top: 30px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎶 Happy Birthday Song (vocals) -->
+  <audio id="birthdaySong" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2021/09/07/audio_3f3b2e8f3e.mp3?filename=happy-birthday-to-you-128973.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <canvas id="confetti"></canvas>
+
+  <h1>🎉 Happy Birthday BHAVI! 🎈</h1>
+
+  <div class="cake">🎂</div>
+
+  <div class="card">
+   <p>Happyyy Brthdayyy Myy Queeennn</p>
+    <p>“Happy Birthday to the one who knows me better than anyone!”🌟</p>
+    <p>You’ve been there through it all the highs, the lows, and everything in between. I honestly don’t know what I’d do without you. We’ve shared countless memories, endless laughs, and more inside jokes than I can count. You’ve always had my back, no matter what, and for that, I am forever grateful. I hope your birthday is filled with all the joy and love you deserve. Here’s to another year of laughter, memories, and adventures together!💖</p>
+   
+    <p>“Wishing you the happiest of birthdays, my best friend!”</p>
+    <p>Your friendship has been one of the greatest gifts in my life. From spontaneous adventures to heart-to-heart talks, you’ve made every moment brighter. You bring so much joy into the lives of those around you, and today, I hope you feel all the love and appreciation you deserve. Here’s to another year of laughter, love, and endless memories!</p>
+  <p>Have the most beautiful and unforgettable day 🎁🎀</p>
+ </div>
+  <div class="footer">Made with ❤️ just for you, BHAVI!........(by none other than Maulik)</div>
+
+
+  <script>
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = Array.from({length: 250}).map(() => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 10 + 5,
+      color: `hsl(${Math.random() * 360}, 100%, 75%)`,
+      tilt: Math.random() * 10 - 10
+    }));
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      moveConfetti();
+    }
+
+    function moveConfetti() {
+      confetti.forEach(p => {
+        p.y += p.d * 0.3;
+        p.x += Math.sin(p.tilt) * 0.5;
+        if (p.y > canvas.height) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    setInterval(drawConfetti, 30);
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // For autoplay fallback
+    document.addEventListener('click', () => {
+      const audio = document.getElementById('birthdaySong');
+      if (audio.paused) {
+        audio.play();
+      }
+    });
+  </script>
+</body>
+</html>
